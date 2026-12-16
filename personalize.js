@@ -159,6 +159,9 @@
     btn.addEventListener('click', function (e) { e.stopPropagation(); open(); });
     mask.addEventListener('click', function (e) { if (e.target.tagName !== 'IMG' && e.target.tagName !== 'VIDEO') shut(); });
     document.addEventListener('keydown', function (e) { if (e.key === 'Escape') shut(); });
+
+    // 验证用：?open=1 自动展开浮层，普通访问不触发
+    if (/[?&]open=1/.test(location.search)) { setTimeout(open, 600); }
   }
 
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', mountNotes);
