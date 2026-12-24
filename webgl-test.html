@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>3D 能力检测</title>
+<style>
+  body{background:#06111c;color:#fff;font-family:system-ui,-apple-system,"Microsoft YaHei",sans-serif;padding:28px 20px}
+  h1{font-size:22px;margin:0 0 18px}
+  .row{font-size:24px;margin:16px 0;line-height:1.4}
+  .ok{color:#7bf0a0}.no{color:#ff8080}
+  pre{background:#10202c;padding:12px;border-radius:10px;font-size:12px;line-height:1.6;white-space:pre-wrap;word-break:break-all}
+</style>
+</head>
+<body>
+  <h1>3D 能力检测</h1>
+  <div id="r" class="row">检测中…</div>
+  <pre id="info"></pre>
+<script>
+  function probe(name){
+    try { var c=document.createElement('canvas'); return !!c.getContext(name); }
+    catch(e){ return 'err: '+e.message; }
+  }
+  var gl2 = probe('webgl2'), gl1 = probe('webgl');
+  var r = document.getElementById('r');
+  r.innerHTML =
+    'WebGL2：<span class="'+(gl2===true?'ok':'no')+'">'+(gl2===true?'支持':'不支持')+'</span><br>'+
+    'WebGL1：<span class="'+(gl1===true?'ok':'no')+'">'+(gl1===true?'支持':'不支持')+'</span>';
+  document.getElementById('info').textContent =
+    'UA：' + navigator.userAgent + '\n平台：' + navigator.platform;
+</script>
+</body>
+</html>
